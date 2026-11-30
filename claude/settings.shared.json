@@ -1,0 +1,15 @@
+{
+  "enabledPlugins": {
+    "work-writing@jason-plugins": true,
+    "study-notes@jason-plugins": true,
+    "wsl-sync@jason-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "jason-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "jltz1207/jason-plugins"
+      }
+    }
+  }
+}

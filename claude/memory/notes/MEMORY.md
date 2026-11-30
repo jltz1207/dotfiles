@@ -1,0 +1,1 @@
+- [Respond in Chinese](feedback_respond_in_chinese.md) — always reply in Traditional Chinese in this project's chat.

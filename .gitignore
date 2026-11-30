@@ -1,0 +1,9 @@
+# Never commit secrets or machine-local Claude state
+.credentials*
+*.credentials*
+settings.local.json
+*.jsonl
+file-history/
+backups/
+*.bak-*
+.DS_Store

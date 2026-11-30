@@ -1,0 +1,10 @@
+{
+  "asistai": {
+    "windows": "C:\\Users\\jthlee\\Documents\\Jason-codespace\\dev\\AsistAi",
+    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-codespace/dev/AsistAi"
+  },
+  "notes": {
+    "windows": "c:\\Users\\jthlee\\Documents\\Jason-storage\\notes",
+    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-storage/notes"
+  }
+}

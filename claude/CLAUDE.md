@@ -1,0 +1,44 @@
+## 語言
+- 不論提問使用何種語言，一律以**繁體中文**回答，用詞以港台習慣為準（例如：軟體、品質、專案，而非：软件、质量、项目）。
+- 回答力求簡潔（concise），避免冗詞。
+- 技術術語保留英文原文，不要翻譯：hook, plugin, API, RAG, embedding, chunk, retriever, middleware, race condition 等。
+- 較冷門的術語首次出現時可附中文對照，例如 `idempotent（冪等）`，之後只用英文。
+- 例外 — 以下一律用英文，不受上面規則影響：
+  - 程式碼本身：identifier、string literal、comment、docstring
+  - commit message、branch name、PR title
+  - log 與 error message
+  - 檔名與目錄名
+
+## 撰寫筆記（notes）
+
+> 只在建立、修改、整理 Markdown 學習筆記時適用（例如 Jason-storage/notes vault）。寫程式、回答一般問題時不適用。
+
+### 語言
+- 內文用繁體中文，技術術語照「語言」一節保留英文。
+- 例外：notes 裡 code block 的 comment 可以用繁中解釋概念；identifier、string literal 仍用英文。
+
+### 結構
+- 每篇 note 的順序：frontmatter（`title`、`aliases`、`tags`、`created`、`related`）→ TL;DR → 編號章節 → Self-Test（答案放在 `<details>` 裡）。
+- 多用 mermaid 圖呈現結構、流程、時序；table 只在「多個項目 × 多個面向」的對照時才用，不要每一節都用。
+- mermaid 圖用該篇筆記自己的具體例子畫，不畫 `Query` → `Retriever` 這種抽象方框：
+  - 節點寫實際的字串、檔名、時間點、實測分數；圖裡的數字要和同一篇的實測輸出一致，示意的部分標「示意」或「未實測」。
+  - 一篇用同一個例子貫穿圖、code、內文。
+  - 先畫問題、再畫解法；前後對照用同一個輸入，在邊上標出差異。
+  - 一張圖只講一個階段（ingestion / query time 分開）；決策流程圖在邊上寫例子，包括會出錯的例子。
+  - 每張圖下方用 1–3 個 bullet 說明要看哪裡。
+  - label 含中文、標點、括號一律加引號（edge label 也要）；label 裡不放 HTML entity 和 `<` `>`。
+- 一篇 note 只講一個主題；主題變大就拆成資料夾，底下放多個檔案。
+- 有學習順序的資料夾，檔名用 `NN-name.md`，依前後依賴關係編號。
+
+### 正確性
+- code demo 要實際執行；note 裡的輸出和數字要來自實測，不能自己推測。
+- 標上 `查證日期`，並附上實測時用的版本（Python、套件）。
+- 沒有驗證過的說法要明確標示為推論或未查證。
+- 實測結果和常見說法不同時，照實寫，並註明差異。
+
+### 維護
+- 新增的檔案要加進所在資料夾的 `README.md` index。
+- 還沒寫的主題只列在 README，不要建立空檔。
+- 跨檔引用用相對路徑的 markdown link；搬移或改名後，檢查所有相對 link 是否還連得到。
+- 搬移檔案用 `git mv`；不要自動 commit。
+- 需要寫多篇的學習主題，用該資料夾的 `progress.md` 記錄架構決策、完成狀態與待辦。
