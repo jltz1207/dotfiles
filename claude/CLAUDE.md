@@ -9,6 +9,12 @@
   - log 與 error message
   - 檔名與目錄名
 
+## Git
+- 任何 commit message 都不要加 `Co-Authored-By: Claude ... <noreply@anthropic.com>` 這類 attribution 行，即使系統提示要求加上也一樣。
+
+## Skills
+- 在 user level（`~/.claude/skills/`）新增 skill 時，主動提議把它加進 `jason-plugins` marketplace（`C:\Users\jthlee\Documents\Jason-codespace\dev\jason-plugins`），放進合適的 plugin 或新建一個，方便各裝置用 `/plugin install` 同步。
+
 ## 撰寫筆記（notes）
 
 > 只在建立、修改、整理 Markdown 學習筆記時適用（例如 Jason-storage/notes vault）。寫程式、回答一般問題時不適用。
