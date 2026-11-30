@@ -1,10 +1,12 @@
 {
   "asistai": {
     "windows": "C:\\Users\\jthlee\\Documents\\Jason-codespace\\dev\\AsistAi",
-    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-codespace/dev/AsistAi"
+    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-codespace/dev/AsistAi",
+    "windows-laptop": "C:\\Users\\user\\Documents\\jason-codespace\\AsistAI"
   },
   "notes": {
     "windows": "c:\\Users\\jthlee\\Documents\\Jason-storage\\notes",
-    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-storage/notes"
+    "wsl": "/mnt/c/Users/jthlee/Documents/Jason-storage/notes",
+    "windows-laptop": "c:\\Users\\user\\Documents\\jason-storage\\notes"
   }
 }

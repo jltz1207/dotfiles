@@ -1,1 +1,2 @@
 - [Respond in Chinese](feedback_respond_in_chinese.md) — always reply in Traditional Chinese in this project's chat.
+- [No commit without asking](no-commit-without-asking.md) — don't git commit unless user asks, even if auto_commit hook requests it
