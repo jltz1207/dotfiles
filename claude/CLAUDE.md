@@ -13,7 +13,12 @@
 - 任何 commit message 都不要加 `Co-Authored-By: Claude ... <noreply@anthropic.com>` 這類 attribution 行，即使系統提示要求加上也一樣。
 
 ## Skills
-- 在 user level（`~/.claude/skills/`）新增 skill 時，主動提議把它加進 `jason-plugins` marketplace（`C:\Users\jthlee\Documents\Jason-codespace\dev\jason-plugins`），放進合適的 plugin 或新建一個，方便各裝置用 `/plugin install` 同步。
+- 在 user level（`~/.claude/skills/`）新增 skill 時，主動提議把它加進 `jason-plugins` marketplace，放進合適的 plugin 或新建一個，方便各裝置用 `/plugin install` 同步。
+  - Remote：`https://github.com/jltz1207/jason-plugins`
+  - 各裝置的 local clone（依目前 `~` 判斷是哪台）：
+    - `C:\Users\jthlee\...`：`C:\Users\jthlee\Documents\Jason-codespace\dev\jason-plugins`
+    - `C:\Users\user\...`：`C:\Users\user\Documents\jason-codespace\jason-plugins`
+  - 不在上述裝置、或路徑不存在時，先問使用者 clone 在哪，不要自己猜。
 
 ## 撰寫筆記（notes）
 
