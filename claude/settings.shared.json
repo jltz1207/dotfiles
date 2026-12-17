@@ -16,5 +16,6 @@
       },
       "autoUpdate": true
     }
-  }
+  },
+  "cleanupPeriodDays": 36500
 }
