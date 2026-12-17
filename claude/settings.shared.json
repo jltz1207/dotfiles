@@ -2,14 +2,19 @@
   "enabledPlugins": {
     "work-writing@jason-plugins": true,
     "study-notes@jason-plugins": true,
-    "wsl-sync@jason-plugins": true
+    "sync@jason-plugins": true,
+    "markdown-tools@jason-plugins": true,
+    "journal@jason-plugins": true,
+    "sql-tools@jason-plugins": true,
+    "dev-tools@jason-plugins": true
   },
   "extraKnownMarketplaces": {
     "jason-plugins": {
       "source": {
         "source": "github",
         "repo": "jltz1207/jason-plugins"
-      }
+      },
+      "autoUpdate": true
     }
   }
 }
