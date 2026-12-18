@@ -5,7 +5,8 @@
 2. Each project in claude/memory-map.json gets its ~/.claude/projects/<encoded cwd>/memory
    replaced by a junction (Windows) or symlink (elsewhere) to claude/memory/<name>.
    Existing memory files are merged into the repo first; differing files stop that project.
-3. Keys from claude/settings.shared.json are merged into ~/.claude/settings.json.
+3. Keys from claude/settings.shared.json are merged into ~/.claude/settings.json; enabledPlugins
+   entries of a marketplace declared there but no longer listed are removed.
 
 Dry-run by default; pass --apply to write. Safe to run repeatedly.
 Anything replaced is moved to ~/.claude/backups/dotfiles-setup/<timestamp>/.
@@ -183,6 +184,16 @@ class Setup:
                 merged[key].update(val)
             else:
                 merged[key] = val
+        # Plugins of a marketplace this repo declares are owned by the repo: drop the ones
+        # no longer listed in settings.shared.json (deleted or renamed plugins).
+        owned = set(shared.get("extraKnownMarketplaces", {}))
+        wanted = shared.get("enabledPlugins", {})
+        enabled = merged.get("enabledPlugins")
+        if owned and isinstance(enabled, dict):
+            for pid in list(enabled):
+                if pid.rpartition("@")[2] in owned and pid not in wanted:
+                    self.log("remove", f"enabledPlugins.{pid} (not in settings.shared.json)")
+                    del enabled[pid]
         if merged == current:
             self.log("ok", "shared keys already present")
             return

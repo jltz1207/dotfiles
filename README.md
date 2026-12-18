@@ -4,10 +4,13 @@
 
 Skill、agent、hook 不放這裡，放在 [`jason-plugins`](https://github.com/jltz1207/jason-plugins) marketplace，各裝置用 `/plugin install` 安裝。
 
+各樣東西怎麼同步、改完要做什麼，見 [SYNC.md](SYNC.md)。
+
 ## 結構
 
 ```
 dotfiles/
+├── SYNC.md                   同步機制說明
 ├── claude/
 │   ├── CLAUDE.md             全域指示的真正內容
 │   ├── settings.shared.json  合併進 ~/.claude/settings.json 的鍵（不含 env）
@@ -41,7 +44,7 @@ Script 可重複執行（idempotent），每次做三件事：
 2. **Memory**：依 `memory-map.json` 算出這台裝置的 `~/.claude/projects/<編碼後的 cwd>/memory`，換成指向 `claude/memory/<name>` 的 junction（Windows）或 symlink（其他系統）。
    - 原位置有 repo 沒有的檔案：先合併進 repo。
    - 原位置有同名但內容不同的檔案：標成 `CONFLICT`，這個專案不動，讓你決定要留哪份。
-3. **Settings**：把 `settings.shared.json` 的鍵合併進 `~/.claude/settings.json`，其他鍵（例如 `env`）不動。
+3. **Settings**：把 `settings.shared.json` 的鍵合併進 `~/.claude/settings.json`，其他鍵（例如 `env`）不動。`enabledPlugins` 裡屬於 jason-plugins 但已不在 `settings.shared.json` 的項目會被移除。
 
 被取代的檔案會移到 `~/.claude/backups/dotfiles-setup/<timestamp>/`。
 
