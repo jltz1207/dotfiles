@@ -3,7 +3,7 @@
     "sync@jason-plugins": true,
     "markdown-tools@jason-plugins": true,
     "repo-learning@jason-plugins": true,
-    "skh-work@jason-plugins": true,
+    "skh@jason-plugins": true,
     "dev-tools@jason-plugins": true,
     "session-tools@jason-plugins": true
   },
