@@ -24,6 +24,11 @@
     - `C:\Users\user\...`：`C:\Users\user\Documents\jason-codespace\jason-plugins`
   - 不在上述裝置、或路徑不存在時，先問使用者 clone 在哪，不要自己猜。
 
+## Session 日誌
+- `/session-tools:log-sessions` 產生的每日 session 日誌，存在 `~/Documents/Jason-storage/session-logs/<電腦名稱>/`，上一層資料夾是產生那些 session 的電腦名稱（Windows 的 `COMPUTERNAME`，例如 `SKWOPC161`）。每台電腦只有自己的 transcript，所以各寫各的資料夾，不要混在一起。
+- 檔名 `YYYYMMDD.md` 是已結束的一天；`YYYYMMDDx.md` 是當天、還沒結束，下次執行會更新。沒有 session 的日子不建檔。
+- 查「某天做了什麼」時，先看對應電腦資料夾裡的日誌，再看 transcript。
+
 ## 撰寫筆記（notes）
 
 > 只在建立、修改、整理 Markdown 學習筆記時適用（例如 Jason-storage/notes vault）。寫程式、回答一般問題時不適用。
