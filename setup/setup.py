@@ -7,6 +7,9 @@
    Existing memory files are merged into the repo first; differing files stop that project.
 3. Keys from claude/settings.shared.json are merged into ~/.claude/settings.json; enabledPlugins
    entries of a marketplace declared there but no longer listed are removed.
+4. Each VS Code extension in vscode/<name>/ (package.json + build_vsix.py) is built and installed with
+   `code --install-extension` when it is missing or older than the repo version. Skipped without `code`
+   and on WSL (the Windows side installs it).
 
 Dry-run by default; pass --apply to write. Safe to run repeatedly.
 Anything replaced is moved to ~/.claude/backups/dotfiles-setup/<timestamp>/.
@@ -27,6 +30,7 @@ from pathlib import Path
 IS_WINDOWS = os.name == "nt"
 REPO = Path(__file__).resolve().parent.parent
 CLAUDE_SRC = REPO / "claude"
+VSCODE_SRC = REPO / "vscode"
 
 
 def encode_project_dir(cwd):
@@ -207,13 +211,62 @@ class Setup:
                 self.log("backup", str(bk))
             dst.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # ---------- 4. VS Code extensions ----------
+    def vscode(self):
+        print("VS Code extensions")
+        pkgs = sorted(VSCODE_SRC.glob("*/package.json")) if VSCODE_SRC.is_dir() else []
+        if not pkgs:
+            self.log("skip", "no vscode/<name>/package.json in repo")
+            return
+        if self.device == "wsl":
+            self.log("skip", "WSL: install from the Windows side")
+            return
+        code = shutil.which("code")
+        if not code:
+            self.log("skip", "`code` not on PATH")
+            return
+        out = subprocess.run([code, "--list-extensions", "--show-versions"],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        installed = {}
+        for line in out.stdout.splitlines():
+            ext_id, _, ver = line.strip().partition("@")
+            installed[ext_id.lower()] = ver
+        for pkg_file in pkgs:
+            pkg = json.loads(pkg_file.read_text(encoding="utf-8"))
+            ext_id = f"{pkg['publisher']}.{pkg['name']}"
+            want, have = pkg["version"], installed.get(ext_id.lower())
+            if have and version_key(have) >= version_key(want):
+                self.log("ok", f"{ext_id} {have} installed")
+                continue
+            self.log("install", f"{ext_id} {have or '(none)'} -> {want}")
+            if not self.apply:
+                continue
+            build = subprocess.run([sys.executable, "-I", str(pkg_file.parent / "build_vsix.py")],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace")
+            vsix = build.stdout.strip().splitlines()[-1] if build.returncode == 0 and build.stdout.strip() else ""
+            if not vsix:
+                self.log("ERROR", f"{ext_id}: build failed: {build.stderr.strip()}")
+                self.problems += 1
+                continue
+            res = subprocess.run([code, "--install-extension", vsix, "--force"],
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if res.returncode != 0:
+                self.log("ERROR", f"{ext_id}: install failed: {res.stderr.strip()}")
+                self.problems += 1
+            else:
+                self.log("done", f"{ext_id} {want}; run 'Developer: Reload Window' in VS Code")
+
+
+def version_key(v):
+    return tuple(int(x) if x.isdigit() else 0 for x in re.split(r"[.\-+]", v))
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true", help="write changes (default: dry-run)")
     ap.add_argument("--device", help="key in memory-map.json (default: windows / wsl / platform)")
     ap.add_argument("--claude-home", type=Path, default=Path.home() / ".claude")
-    ap.add_argument("--skip", action="append", default=[], choices=["claude-md", "memory", "settings"])
+    ap.add_argument("--skip", action="append", default=[], choices=["claude-md", "memory", "settings", "vscode"])
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -229,6 +282,8 @@ def main():
         s.memory()
     if "settings" not in args.skip:
         s.settings()
+    if "vscode" not in args.skip:
+        s.vscode()
     if not args.apply:
         print("\nDry-run only. Re-run with --apply to write.")
     if s.problems:

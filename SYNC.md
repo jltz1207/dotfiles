@@ -36,6 +36,7 @@ flowchart LR
 | 專案 memory | `dotfiles/claude/memory/<name>/` | junction（Windows）或 symlink 指向 repo | `git pull`；新增專案要先加進 `memory-map.json` 再重跑 setup |
 | settings | `dotfiles/claude/settings.shared.json` | `setup.py` 把這些 key 合併進 `~/.claude/settings.json` | `git pull` 加重跑 setup |
 | skills | `jason-plugins/plugins/<plugin>/skills/` | 以 plugin 安裝，存在 `~/.claude/plugins/cache/` | 已安裝的 plugin 由 `autoUpdate` 自動更新；新 plugin 見 Section 5 |
+| VS Code extension | `dotfiles/vscode/<name>/` | `setup.py` 打包成 `.vsix`，`code --install-extension` 安裝到 `~/.vscode/extensions/` | 改內容時把 `package.json` 版本號加一；其他裝置 `git pull` 加重跑 setup，再 reload VS Code |
 | session transcript | `~/.claude/projects/*.jsonl` | 不經 git；WSL ↔ Windows 用 `/sync:sync-wsl` | 手動執行 |
 
 ## 2. CLAUDE.md
@@ -112,7 +113,23 @@ flowchart TD
 - 實際檔案在 `~/.claude/plugins/cache/jason-plugins/<plugin>/<commit hash>/`。不要直接改 cache，下次更新時會被蓋掉。
 - 外部來源的 skill，原樣複製進 jason-plugins，並在 README 註明來源。
 
-## 6. 不同步的東西
+## 6. VS Code extension
+
+目前只有 `markdown-table-style`：用 `markdown.previewStyles` 為 VS Code 內建 Markdown preview 的 table 和 mermaid 加黑色邊框，任何資料夾都會套用。
+
+```mermaid
+flowchart LR
+    A["dotfiles/vscode/markdown-table-style/ version 0.0.1"] -->|"setup.py：未裝或版本較舊"| B["build_vsix.py 打包 .vsix"]
+    B -->|"code --install-extension --force"| C["~/.vscode/extensions/jason-local.markdown-table-style-0.0.1/"]
+    C -->|"Developer: Reload Window"| D["Markdown preview 套用樣式"]
+```
+
+- VS Code 讀的是安裝時複製到 `~/.vscode/extensions/` 的副本，不是 dotfiles 裡的檔案，所以改了 CSS 不會自動生效。
+- setup 只比較版本號：**改內容一定要把 `package.json` 的 `version` 加一**，否則其他裝置不會重裝。
+- 不用 `markdown.styles` 的原因：preview 只能從 workspace 資料夾和 extension 載入本機檔案，user settings 寫絕對路徑會出現 "Could not load 'markdown.styles'"。
+- 在 WSL 或沒有 `code` 指令的裝置，setup 會跳過這一步。
+
+## 7. 不同步的東西
 
 | 東西 | 原因 |
 |---|---|
@@ -123,9 +140,10 @@ flowchart TD
 | `file-history/`、`backups/`、`history.jsonl` | 本機暫存 |
 | `~/.claude/skills/` | 只放一次性或限這台機器用的 skill |
 
-## 7. 新裝置檢查清單
+## 8. 新裝置檢查清單
 
 1. 把 dotfiles clone 到 `~/dotfiles`。
 2. 先 dry-run 執行 `setup.ps1`，看 log 有沒有 `CONFLICT`，再用 `-Apply` 寫入。筆電要加 `--device windows-laptop`。
 3. 開 Claude Code。依 `extraKnownMarketplaces` 和 `enabledPlugins`，jason-plugins 的 plugin 應該會自動安裝。
 4. 用 `/plugin` 確認已安裝的 plugin，並把舊名或已刪除的 plugin uninstall 掉。
+5. 開 VS Code 執行 `Developer: Reload Window`，確認 Markdown preview 的 table 有邊框（setup 已安裝 `markdown-table-style`）。
