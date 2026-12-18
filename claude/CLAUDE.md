@@ -16,6 +16,7 @@
 - 新 skill 直接寫在 `jason-plugins` repo（`plugins/<plugin>/skills/<skill>/SKILL.md`），放進合適的 plugin 或新建一個，並更新該 plugin 的 README、根目錄 README 和 `.claude-plugin/marketplace.json`；不要寫在 user level（`~/.claude/skills/`），避免兩份副本不同步、同一 skill 出現兩次。
   - 例外：一次性、試驗中、或只限這台機器用的 skill，才放 `~/.claude/skills/`。
   - 外部來源的 skill：原樣複製進 repo，並在 README 註明來源 URL。
+  - 在 jason-plugins 新增或刪除 plugin 時，同步更新 `~/dotfiles/claude/settings.shared.json` 和本機 `~/.claude/settings.json` 的 `enabledPlugins`（`"<plugin>@jason-plugins": true`；刪除的 plugin 移除該行），因為 `autoUpdate` 只更新已安裝的 plugin，不會安裝新 plugin。
   - 本機測試：這台機器的 marketplace 用 local clone 路徑加入，改完 `/plugin marketplace update` 即生效，不必先 push；確認後再 commit / push，其他裝置 `/plugin update`。
   - Remote：`https://github.com/jltz1207/jason-plugins`
   - 各裝置的 local clone（依目前 `~` 判斷是哪台）：
