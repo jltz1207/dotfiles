@@ -8,6 +8,12 @@ td {
   border-collapse: collapse;
 }
 
+/* Header-less tables: hide the header row when every header cell is empty,
+   e.g. "|  |  |" followed by "|---|---|". Tables with header text are unchanged. */
+thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
 /* Mermaid diagrams: black borders for nodes, subgraphs and arrows. */
 .mermaid .node rect,
 .mermaid .node polygon,
