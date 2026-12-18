@@ -139,7 +139,7 @@ flowchart LR
 | `projects/*.jsonl`（session transcript） | 太大、含對話內容；WSL ↔ Windows 用 `/sync:sync-wsl`，桌面 app 的其他帳號用 `/sync:sync-all-desk-session` |
 | `file-history/`、`backups/`、`history.jsonl` | 本機暫存 |
 | `~/.claude/skills/` | 只放一次性或限這台機器用的 skill |
-| `Jason-storage/session-logs/`（日誌和 `projects.json`） | 不在 dotfiles；放在 Jason-storage。新電腦要自己有一份 `projects.json`，否則 log-sessions 只能用 git repo 和資料夾名稱判斷專案 |
+| `Jason-storage/session-logs/<電腦名稱>/`（日誌和 `projects.json`） | 不在 dotfiles；放在 Jason-storage，每台電腦一個資料夾。`projects.json` 只寫那台電腦的路徑，新電腦要在自己的資料夾建一份，否則 log-sessions 只能用 git repo 和資料夾名稱判斷專案 |
 
 ## 8. 新裝置檢查清單
 

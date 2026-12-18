@@ -27,7 +27,7 @@
 ## Session 日誌
 - `/session-tools:log-sessions` 產生的每日 session 日誌，存在 `~/Documents/Jason-storage/session-logs/<電腦名稱>/`，上一層資料夾是產生那些 session 的電腦名稱（Windows 的 `COMPUTERNAME`，例如 `SKWOPC161`）。每台電腦只有自己的 transcript，所以各寫各的資料夾，不要混在一起。
 - 檔名 `YYYYMMDD.md` 是已結束的一天；`YYYYMMDDx.md` 是當天、還沒結束，下次執行會更新。沒有 session 的日子不建檔。
-- 日誌按專案分組：專案由 `~/Documents/Jason-storage/session-logs/projects.json` 的規則判斷（override → ticket 資料夾 → container 子資料夾 → git repo → 其他）。專案判斷錯時改這個檔的 `overrides`，不要改 skill。
+- 日誌按專案分組：專案由各電腦自己的 `~/Documents/Jason-storage/session-logs/<電腦名稱>/projects.json` 的規則判斷（只適用那台電腦的路徑）（override → ticket 資料夾 → container 子資料夾 → git repo → 其他）。專案判斷錯時改這個檔的 `overrides`，不要改 skill。
 - 查「某天做了什麼」時，先看對應電腦資料夾裡的日誌，再看 transcript。
 
 ## 撰寫筆記（notes）
