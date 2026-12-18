@@ -1,0 +1,30 @@
+/* Draw borders on every Markdown table in VS Code preview.
+   !important overrides VS Code's built-in .vscode-light/.vscode-dark th/td border colours,
+   so the header row uses the same colour as the other rows. */
+table,
+th,
+td {
+  border: 1px solid #000 !important;
+  border-collapse: collapse;
+}
+
+/* Mermaid diagrams: black borders for nodes, subgraphs and arrows. */
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node path,
+.mermaid .cluster rect {
+  stroke: #000 !important;
+}
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #000 !important;
+}
+.mermaid marker path {
+  fill: #000 !important;
+  stroke: #000 !important;
+}
+/* Gantt chart task bars */
+.mermaid .task {
+  stroke: #000 !important;
+}

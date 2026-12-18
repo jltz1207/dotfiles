@@ -1,0 +1,12 @@
+{
+  "name": "markdown-table-style",
+  "displayName": "Markdown Table Style (local)",
+  "description": "Black borders for tables and mermaid diagrams in the built-in Markdown preview, for every workspace.",
+  "version": "0.0.1",
+  "publisher": "jason-local",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Other"],
+  "contributes": {
+    "markdown.previewStyles": ["./markdown-table.css"]
+  }
+}

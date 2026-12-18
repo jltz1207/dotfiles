@@ -7,3 +7,6 @@ file-history/
 backups/
 *.bak-*
 .DS_Store
+
+# built VS Code extension packages
+*.vsix
