@@ -13,7 +13,10 @@
 - 任何 commit message 都不要加 `Co-Authored-By: Claude ... <noreply@anthropic.com>` 這類 attribution 行，即使系統提示要求加上也一樣。
 
 ## Skills
-- 在 user level（`~/.claude/skills/`）新增 skill 時，主動提議把它加進 `jason-plugins` marketplace，放進合適的 plugin 或新建一個，方便各裝置用 `/plugin install` 同步。
+- 新 skill 直接寫在 `jason-plugins` repo（`plugins/<plugin>/skills/<skill>/SKILL.md`），放進合適的 plugin 或新建一個，並更新該 plugin 的 README、根目錄 README 和 `.claude-plugin/marketplace.json`；不要寫在 user level（`~/.claude/skills/`），避免兩份副本不同步、同一 skill 出現兩次。
+  - 例外：一次性、試驗中、或只限這台機器用的 skill，才放 `~/.claude/skills/`。
+  - 外部來源的 skill：原樣複製進 repo，並在 README 註明來源 URL。
+  - 本機測試：這台機器的 marketplace 用 local clone 路徑加入，改完 `/plugin marketplace update` 即生效，不必先 push；確認後再 commit / push，其他裝置 `/plugin update`。
   - Remote：`https://github.com/jltz1207/jason-plugins`
   - 各裝置的 local clone（依目前 `~` 判斷是哪台）：
     - `C:\Users\jthlee\...`：`C:\Users\jthlee\Documents\Jason-codespace\dev\jason-plugins`
