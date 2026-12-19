@@ -5,7 +5,8 @@
     "repo-learning@jason-plugins": true,
     "skh@jason-plugins": true,
     "dev-tools@jason-plugins": true,
-    "session-tools@jason-plugins": true
+    "session-tools@jason-plugins": true,
+    "notes@jason-plugins": true
   },
   "extraKnownMarketplaces": {
     "jason-plugins": {
