@@ -1,1 +1,2 @@
 - [不要用 ExitPlanMode，改寫 md 到 plans/](no-exitplanmode-write-md-instead.md) — 使用者已連續拒絕三次核准對話框
+- [未經同意不要建 branch](no-branch-without-consent.md) — commit 時用目前 branch，或先問
