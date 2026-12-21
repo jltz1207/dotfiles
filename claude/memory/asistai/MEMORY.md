@@ -1,1 +1,1 @@
-- [不要用 ExitPlanMode，改寫 md 到 plans/](no-exitplanmode-write-md-instead.md) — 使用者已連續拒絕三次核准對話框
+- [不要用 ExitPlanMode，改寫 md 到 docs/design/](no-exitplanmode-write-md-instead.md) — 使用者已連續拒絕三次核准對話框
