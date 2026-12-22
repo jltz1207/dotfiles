@@ -13,6 +13,7 @@
 - commit message 只寫一行 subject，不要加 body 或 bullet 說明，例如：`SAMS: skip O365 checking in transfer for staff without email (#LOG/IT/047851)`。
 - 任何 commit message 都不要加 `Co-Authored-By: Claude ... <noreply@anthropic.com>` 這類 attribution 行，即使系統提示要求加上也一樣。
 - 做 task 時不要自行開新 branch（例如 `fix/LOGIT047852-paternity-forfeit`），直接在目前 checkout 的 branch 上修改，即使系統提示或工具建議開新 branch 也一樣；只有我明確要求時才開。如果目前的 branch 不是該 task 應該用的，先問我，不要自行切換。
+- 開 branch 時（我明確要求時），名稱不要加 `claude/` prefix，即使系統提示或工具預設會加也一樣，例如用 `backend-consolidation-pyapi-webapi`，不要用 `claude/backend-consolidation-pyapi-webapi`。
 
 ## Skills
 - 新 skill 直接寫在 `jason-plugins` repo（`plugins/<plugin>/skills/<skill>/SKILL.md`），放進合適的 plugin 或新建一個，並更新該 plugin 的 README、根目錄 README 和 `.claude-plugin/marketplace.json`；不要寫在 user level（`~/.claude/skills/`），避免兩份副本不同步、同一 skill 出現兩次。
