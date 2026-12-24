@@ -42,7 +42,7 @@
 - 例外：notes 裡 code block 的 comment 可以用繁中解釋概念；identifier、string literal 仍用英文。
 
 ### 結構
-- 每篇 note 的順序：frontmatter（`title`、`aliases`、`tags`、`created`、`related`）→ TL;DR → 編號章節 → Self-Test（答案放在 `<details>` 裡）。
+- 每篇 note 的順序：frontmatter（`title`、`aliases`、`tags`、`created`、`related`）→ TL;DR → 編號章節。
 - 多用 mermaid 圖呈現結構、流程、時序；table 只在「多個項目 × 多個面向」的對照時才用，不要每一節都用。
 - mermaid 圖用該篇筆記自己的具體例子畫，不畫 `Query` → `Retriever` 這種抽象方框：
   - 節點寫實際的字串、檔名、時間點、實測分數；圖裡的數字要和同一篇的實測輸出一致，示意的部分標「示意」或「未實測」。
